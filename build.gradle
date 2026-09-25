@@ -1,0 +1,31 @@
+plugins {
+    id 'org.moddingx.modgradle.meta' version '5.1.5'
+}
+
+base { archivesName = 'Spark108-EconomyApi' }
+
+tasks.withType(org.gradle.jvm.tasks.Jar).configureEach {
+    destinationDirectory = file('../artifacts')
+}
+
+repositories { mavenCentral() }
+
+mod.configure {
+    modid 'spark108_economyapi'
+    group 'ru.spark108.economyapi'
+    versioning { constant '1.0.0' }
+    neoforge project.hasProperty('neo_version') ? project.neo_version : '21.1.238'
+    license 'The Apache License, Version 2.0'
+    artifacts { sources { publishToRepositories() } }
+}
+
+dependencies {
+    compileOnly files(providers.gradleProperty('sgEconomyJar')
+            .orElse('../базовый мод/sg_economy-1.1.0.jar').get())
+    compileOnly files(providers.gradleProperty('magicCoinsLegacyJar')
+            .orElse('../базовый мод/magic_coins-1.0.9.jar').get())
+    compileOnly files(providers.gradleProperty('sdmeconomyJar')
+            .orElse('../Spark108-Essentials/runs/server/mods/sdmeconomy-neoforge-1.21.1-2.4.0.jar').get())
+}
+
+tasks.withType(JavaExec).configureEach { standardInput = System.in }

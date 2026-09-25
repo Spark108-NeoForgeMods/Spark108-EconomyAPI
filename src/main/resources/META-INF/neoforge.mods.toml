@@ -1,0 +1,45 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "${mod.license}"
+
+[[mods]]
+modId = "${mod.modid}"
+version = "${mod.version}"
+displayName = "Spark108-EconomyApi"
+authors = "Spark108"
+description = "Unified economy API for Spark108 mods with built-in and external storage."
+
+[[dependencies.${mod.modid}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${mod.neoforge},)"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.${mod.modid}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.${mod.modid}]]
+modId = "sg_economy"
+type = "optional"
+versionRange = "[1.1.0,)"
+ordering = "AFTER"
+side = "SERVER"
+
+[[dependencies.${mod.modid}]]
+modId = "magic_coins"
+type = "optional"
+versionRange = "[1.0.9,)"
+ordering = "AFTER"
+side = "SERVER"
+
+[[dependencies.${mod.modid}]]
+modId = "sdmeconomy"
+type = "optional"
+versionRange = "[1.21.1-2.4.0,)"
+ordering = "AFTER"
+side = "SERVER"
