@@ -1,0 +1,15 @@
+{
+  "ftbquests.reward.spark108_economyapi.currency": "Валюта EconomyAPI",
+  "ftbquests.reward.spark108_economyapi.currency.currency": "Валюта",
+  "ftbquests.reward.spark108_economyapi.currency.amount": "Сумма",
+  "ftbquests.reward.spark108_economyapi.currency.provider.builtin": "Встроенный счёт",
+  "ftbquests.reward.spark108_economyapi.currency.provider.magic-coins-legacy": "Magic Coins",
+  "ftbquests.reward.spark108_economyapi.currency.provider.sg-economy": "SG Economy",
+  "ftbquests.reward.spark108_economyapi.currency.provider.sdm-economy": "SDM Economy",
+  "ftbquests.reward.spark108_economyapi.currency.label": "%s (%s)",
+  "ftbquests.reward.spark108_economyapi.currency.title": "+%s %s",
+  "ftbquests.reward.spark108_economyapi.currency.unavailable": "%s — недоступна",
+  "ftbquests.reward.spark108_economyapi.currency.invalid_amount": "Сумма награды «%s» недопустима для этой валюты. Сообщите администратору.",
+  "ftbquests.reward.spark108_economyapi.currency.failed": "Не удалось начислить награду «%s». Попробуйте забрать её позже.",
+  "ftbquests.reward.spark108_economyapi.currency.unconfirmed": "Начисление награды «%s» не подтверждено. Попросите администратора проверить баланс и журнал сервера."
+}

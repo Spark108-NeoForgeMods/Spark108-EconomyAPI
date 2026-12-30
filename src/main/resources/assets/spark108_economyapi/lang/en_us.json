@@ -1,0 +1,15 @@
+{
+  "ftbquests.reward.spark108_economyapi.currency": "EconomyAPI currency",
+  "ftbquests.reward.spark108_economyapi.currency.currency": "Currency",
+  "ftbquests.reward.spark108_economyapi.currency.amount": "Amount",
+  "ftbquests.reward.spark108_economyapi.currency.provider.builtin": "Built-in account",
+  "ftbquests.reward.spark108_economyapi.currency.provider.magic-coins-legacy": "Magic Coins",
+  "ftbquests.reward.spark108_economyapi.currency.provider.sg-economy": "SG Economy",
+  "ftbquests.reward.spark108_economyapi.currency.provider.sdm-economy": "SDM Economy",
+  "ftbquests.reward.spark108_economyapi.currency.label": "%s (%s)",
+  "ftbquests.reward.spark108_economyapi.currency.title": "+%s %s",
+  "ftbquests.reward.spark108_economyapi.currency.unavailable": "%s — unavailable",
+  "ftbquests.reward.spark108_economyapi.currency.invalid_amount": "The reward amount for “%s” is invalid for this currency. Please contact an administrator.",
+  "ftbquests.reward.spark108_economyapi.currency.failed": "Could not pay “%s”. Try claiming the reward again later.",
+  "ftbquests.reward.spark108_economyapi.currency.unconfirmed": "Payment of “%s” could not be confirmed. Ask an administrator to check the balance and server log."
+}

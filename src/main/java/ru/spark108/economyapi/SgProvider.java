@@ -19,7 +19,7 @@ final class SgProvider implements EconomyProvider {
     @Override public boolean validAmount(double amount) {
         if (!Double.isFinite(amount) || amount < 0) return false;
         double factor = SGEconomyApi.isDecimalSystem() ? 100 : 1;
-        return amount <= Long.MAX_VALUE / factor
+        return (amount == 0 || amount >= 1 / factor) && amount <= Long.MAX_VALUE / factor
                 && Math.abs(amount * factor - Math.rint(amount * factor)) < 0.000001;
     }
     @Override public Collection<UUID> accounts(MinecraftServer server) {

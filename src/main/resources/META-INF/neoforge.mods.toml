@@ -43,3 +43,17 @@ type = "optional"
 versionRange = "[1.21.1-2.4.0,)"
 ordering = "AFTER"
 side = "SERVER"
+
+[[dependencies.${mod.modid}]]
+modId = "ftbquests"
+type = "optional"
+versionRange = "[2101.1,2102)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod.modid}]]
+modId = "ftblibrary"
+type = "optional"
+versionRange = "[2101.1,2102)"
+ordering = "AFTER"
+side = "BOTH"

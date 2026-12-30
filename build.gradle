@@ -8,7 +8,17 @@ tasks.withType(org.gradle.jvm.tasks.Jar).configureEach {
     destinationDirectory = file('../artifacts')
 }
 
-repositories { mavenCentral() }
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://maven.ftb.dev/releases'
+        content { includeGroup 'dev.ftb.mods' }
+    }
+    maven {
+        url = 'https://www.cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
+}
 
 mod.configure {
     modid 'spark108_economyapi'
@@ -19,13 +29,31 @@ mod.configure {
     artifacts { sources { publishToRepositories() } }
 }
 
+def economyDependency = { property, localPath, coordinates ->
+    def override = providers.gradleProperty(property)
+    override.isPresent() || file(localPath).isFile() ? files(override.getOrElse(localPath)) : coordinates
+}
+
 dependencies {
-    compileOnly files(providers.gradleProperty('sgEconomyJar')
-            .orElse('../базовый мод/sg_economy-1.1.0.jar').get())
-    compileOnly files(providers.gradleProperty('magicCoinsLegacyJar')
-            .orElse('../базовый мод/magic_coins-1.0.9.jar').get())
-    compileOnly files(providers.gradleProperty('sdmeconomyJar')
-            .orElse('../Spark108-Essentials/runs/server/mods/sdmeconomy-neoforge-1.21.1-2.4.0.jar').get())
+    compileOnly economyDependency('sgEconomyJar', '../базовый мод/sg_economy-1.1.0.jar',
+            'curse.maven:sg-economy-api-1446971:8724384')
+    compileOnly economyDependency('magicCoinsLegacyJar', '../базовый мод/magic_coins-1.0.9.jar',
+            'curse.maven:magic-coins-597281:6905939')
+    compileOnly economyDependency('sdmeconomyJar',
+            '../Spark108-Essentials/runs/server/mods/sdmeconomy-neoforge-1.21.1-2.4.0.jar',
+            'curse.maven:sdm-economy-1102542:6770946')
+    compileOnly('dev.ftb.mods:ftb-quests-neoforge:2101.1.36') { transitive = false }
+    compileOnly('dev.ftb.mods:ftb-library-neoforge:2101.1.36') { transitive = false }
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+configurations.testImplementation.extendsFrom configurations.compileOnly
+
+test {
+    useJUnitPlatform()
+    workingDir = temporaryDir
 }
 
 tasks.withType(JavaExec).configureEach { standardInput = System.in }

@@ -3,6 +3,7 @@ package ru.spark108.economyapi;
 import net.minecraft.server.MinecraftServer;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 import static ru.spark108.economyapi.EconomyResult.Status;
@@ -10,6 +11,10 @@ import static ru.spark108.economyapi.EconomyResult.Status;
 interface EconomyProvider {
     String id();
     String currency(String requested);
+    default List<String> currencies() {
+        String name = currency("auto");
+        return name == null ? List.of() : List.of(name);
+    }
     boolean supportsOffline();
     boolean validAmount(double amount);
     Collection<UUID> accounts(MinecraftServer server);
